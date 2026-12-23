@@ -9,6 +9,10 @@ positions age out after 36 bars. A basket trend sleeve rides broad
 12-bar strength at 75% gross and exits quickly when the basket fades.
 A 5% equity brake liquidates everything and stands down for a day.
 Small probe buys guarantee the minimum trade count in a quiet final.
+The fast trend exit and the profit bank are the two mechanisms that
+separate this entry from a plain capitulation reclaim: the sleeve is
+cut as soon as basket momentum fades, and washout winners are banked
+before thin-pool overshoot can reverse.
 """
 import os
 import sys
