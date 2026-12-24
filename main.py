@@ -1,13 +1,14 @@
 """Meme capitulation reclaim with profit bank and fast trend exit.
 
-Idle cash is the default. A memecoin that has washed out at least 8%
+Idle cash is the default. A memecoin that has washed out at least 7.5%
 below its trailing 24-bar high, with the leader (SOL) not itself in a
 deep drawdown, a strong close in the top part of the bar range, and a
-small three-bar climb, is bought in a full slot. Winners are banked at
-+9%, losers stopped at -6%, a trailing exit protects open gains, and
-positions age out after 36 bars. A basket trend sleeve rides broad
-12-bar strength at 75% gross and exits quickly when the basket fades.
-A 5% equity brake liquidates everything and stands down for a day.
+small three-bar climb, is bought in a 24.5% slot. Winners are banked
+at +9%, losers stopped at -5.5%, an early-armed trailing exit protects
+open gains from +3%, and positions age out after 36 bars. A basket
+trend sleeve rides broad 12-bar strength at 75% gross and exits
+quickly when the basket fades. A 4.5% equity brake liquidates
+everything and stands down for a day, well inside the 25% guardrail.
 Small probe buys guarantee the minimum trade count in a quiet final.
 The fast trend exit and the profit bank are the two mechanisms that
 separate this entry from a plain capitulation reclaim: the sleeve is
@@ -21,21 +22,21 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "ven
 from makefun_bars import run  # noqa: E402
 
 MEMES = frozenset(("FARTCOIN", "POPCAT", "WIF"))
-WASH_DEPTH = 0.08
+WASH_DEPTH = 0.075
 STRONG_CLOSE = 0.6
 LEADER_FLOOR = -0.09
-SLOT = 0.25
+SLOT = 0.245
 MAX_SLOTS = 4
-STOP = 0.06
+STOP = 0.055
 BANK = 0.09
-TRAIL_ARM = 0.04
+TRAIL_ARM = 0.03
 TRAIL_BACK = 0.025
 HOLD_BARS = 36
 TREND_GROSS = 0.75
 TREND_ON = 0.005
 TREND_OFF = -0.003
-BRAKE = 0.05
-PROBE_USD = 30.0
+BRAKE = 0.045
+PROBE_USD = 20.0
 PROBE_AGES = (48, 54, 60)
 PROBE_SYMS = ("SOL", "WETH", "JITOSOL", "RAY")
 BUY_SLIP = 300
